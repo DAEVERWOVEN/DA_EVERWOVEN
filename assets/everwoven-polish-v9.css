@@ -264,9 +264,15 @@ body::before{content:"";display:block!important;position:fixed;inset:0;z-index:-
 
 
 /* 969: restore the native game's DAEForged.GOLD and STOPS for live UI captions. The CSS face is repeated per line; do not paint the whole paragraph as one strip. Original EBGaramond-Medium typeface. */
-:root{--ew-game-gold:linear-gradient(180deg,#ffe2a0 0%,#fff3c9 13%,#b98632 32%,#f5ca68 48%,#ffe7ac 57%,#b17d2b 82%,#f0c35d 100%);--ew-game-depth:drop-shadow(.045em .105em .075em #000);}
+:root{--ew-game-gold:linear-gradient(180deg,#ffe6a1 0%,#f9ce69 23%,#d99b2d 46%,#ad6c13 51%,#f2be4e 64%,#ffe39a 79%,#c68a24 100%);--ew-game-depth:drop-shadow(0 1px 0 #80430a) drop-shadow(0 2px 0 #482005) drop-shadow(0 3px 2px #160200);}
 .page-shell :is(.hero-eyebrow,.hero-lead.plain-intro,.hero-sub,.section-heading,.interior-hero h1:not(.ruby-subtitle),.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.kicker,.desktop-nav a,.mobile-dropdown a,.footer-links a,.plain-link,.doc-wrap a,.ornate-btn .action-label,.audio-toggle [data-audio-state],.lang a>span){font-family:AtlasAction,Atlas,Georgia,serif;color:#ffe2a0;text-shadow:0 1px 1px #482005!important;}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
 .page-shell :is(.hero-eyebrow,.hero-lead.plain-intro,.hero-sub,.section-heading,.interior-hero h1:not(.ruby-subtitle),.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.kicker,.desktop-nav a,.mobile-dropdown a,.footer-links a,.plain-link,.doc-wrap a,.ornate-btn .action-label,.audio-toggle [data-audio-state],.lang a>span){background-image:var(--ew-game-gold)!important;background-size:100% 1.4em;background-size:100% 1lh;background-repeat:repeat-y;background-position:0 0;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0;text-shadow:none!important;filter:var(--ew-game-depth)!important;}
 }
 .page-shell .illuminated .dropcap.cap-ready{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+
+/* 969 recovery: one original V3 viewport wallpaper, including interior pages. */
+html{background:#250402 url('dragon-leather.webp') center center/cover no-repeat fixed!important;}
+body{background:transparent!important;}
+body::before{display:none!important;}
+.page-shell,.interior-hero{background:transparent!important;}

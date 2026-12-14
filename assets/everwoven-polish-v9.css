@@ -275,3 +275,8 @@ body::before,.page-shell::before{display:none!important}
 .hero .hero-art.hero-art-approved picture,.hero .hero-art.hero-art-approved picture img{height:auto!important;aspect-ratio:auto!important;overflow:visible!important;clip-path:none!important;object-fit:contain!important;line-height:0!important}
 .statement .hero-eyebrow{display:block;text-align:center;margin:16px auto 0;line-height:1.3;color:#ffda78}
 @media(max-width:650px){body{background-size:auto 100svh!important;background-position:center top!important}.hero{padding-top:10px!important}}
+
+
+/* Center the sole remaining homepage call to action. */
+.hero .actions{grid-template-columns:minmax(0,330px);width:min(100%,330px);max-width:330px;justify-content:center}
+@media(max-width:650px){.hero .actions{width:min(100%,370px);max-width:370px}}

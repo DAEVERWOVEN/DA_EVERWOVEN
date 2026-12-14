@@ -50,25 +50,28 @@ detectLatestPublicApk();
  const parts={"2":["audio/theme-2-00.bin","audio/theme-2-01.bin","audio/theme-2-02.bin","audio/theme-2-03.bin","audio/theme-2-04.bin","audio/theme-2-05.bin","audio/theme-2-06.bin","audio/theme-2-07.bin","audio/theme-2-08.bin"],"3":["audio/theme-3-00.bin","audio/theme-3-01.bin","audio/theme-3-02.bin","audio/theme-3-03.bin","audio/theme-3-04.bin","audio/theme-3-05.bin","audio/theme-3-06.bin","audio/theme-3-07.bin","audio/theme-3-08.bin"]}; const tracks=[new URL('da-universe-theme.mp3',assetRoot).href,null,null];
  async function getTrack(i){if(tracks[i])return tracks[i];const files=parts[String(i+1)];const buffers=await Promise.all(files.map(async p=>{const r=await fetch(new URL(p,assetRoot));if(!r.ok)throw Error('Audio part unavailable');return r.arrayBuffer();}));return tracks[i]=URL.createObjectURL(new Blob(buffers,{type:'audio/mpeg'}));}
  let wanted=true,playing=false,idx=0,seq=0,pending=null,blocked=false,changing=false;
- try{wanted=localStorage.getItem('daeverwoven.music')!=='off';}catch(_){}
- function rememberMusic(on){try{localStorage.setItem('daeverwoven.music',on?'on':'off');}catch(_){}}
+ // Music defaults to enabled on a fresh visit. An explicit mute lasts for this document,
+ // including all soft-navigation routes. Do not restore stale mute flags from old builds.
  const toggle=()=>document.querySelector('[data-audio-toggle]');
- function reflect(){const b=toggle();if(!b)return;const l=b.querySelector('[data-audio-state]');const audible=playing&&!audio.paused&&!audio.ended;b.setAttribute('aria-pressed',String(audible));b.classList.toggle('audio-toggle--on',audible);b.dataset.playback=audible?'on':'off';if(l)l.textContent=audible?b.dataset.textOn:b.dataset.textOff;b.title=b.getAttribute('aria-label');}
- audio.volume=.5;audio.loop=false;audio.preload='auto';audio.autoplay=wanted;
+ function reflect(){const b=toggle();if(!b)return;const l=b.querySelector('[data-audio-state]');const audible=playing&&!audio.paused&&!audio.ended;const uk=document.documentElement.lang.startsWith('uk');b.setAttribute('aria-pressed',String(audible));b.classList.toggle('audio-toggle--on',audible);b.dataset.playback=audible?'on':wanted&&blocked?'blocked':'off';if(l)l.textContent=audible?b.dataset.textOn:!wanted?b.dataset.textOff:blocked?(uk?'Музика: старт':'Music: play'):(uk?'Музика: …':'Music: …');b.title=wanted&&blocked?(uk?'Браузер очікує першого натискання для запуску музики':'Click to allow music playback'):b.getAttribute('aria-label');}
+ audio.volume=.5;audio.muted=false;audio.loop=false;audio.preload='auto';audio.autoplay=wanted;
  if(audio.src!==tracks[0])audio.src=tracks[0];
  // The playing event or successful play() promise confirms actual playback.
  playing=false;
  function started(){if(!wanted){audio.pause();return;}const first=!playing;playing=true;blocked=false;reflect();if(first)getTrack((idx+1)%tracks.length).catch(()=>{});}
  audio.addEventListener('playing',started);
  async function start(){if(!wanted||playing||changing)return;const attempt=++seq;try{await audio.play();if(!wanted){audio.pause();return;}started();}catch(err){if(attempt===seq&&wanted&&!playing){blocked=err?.name==='NotAllowedError';if(blocked){audio.autoplay=false;}reflect();}}}
- function stop(){wanted=false;rememberMusic(false);++seq;audio.autoplay=false;audio.pause();playing=false;blocked=false;reflect();}
+ function stop(){wanted=false;++seq;audio.autoplay=false;audio.pause();playing=false;blocked=false;reflect();}
  audio.addEventListener('ended',async()=>{playing=false;reflect();changing=true;idx=(idx+1)%tracks.length;try{audio.src=await getTrack(idx);changing=false;if(wanted)start();}catch(_){changing=false;reflect();}});
- audio.addEventListener('error',()=>{playing=false;reflect();});
+ audio.addEventListener('error',()=>{playing=false;blocked=false;reflect();});
  audio.addEventListener('pause',()=>{if(!audio.ended){playing=false;reflect();}});
  // Retry only on a genuine user activation; respect an explicit mute.
  function retryAutoplay(e){if(!e.isTrusted||!wanted||playing||changing)return;if(e.target instanceof Element&&e.target.closest('[data-audio-toggle]'))return;start();}
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')retryAutoplay(e);},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')retryAutoplay(e);},true);
  document.addEventListener('click',retryAutoplay,true);
  document.addEventListener('keydown',retryAutoplay,true);
+ addEventListener('pageshow',()=>{if(wanted&&!playing&&!changing)start();});
  function prepareCaps(scope=document){scope.querySelectorAll('.dropcap img').forEach(img=>{const cap=img.closest('.dropcap');const show=()=>{if(img.naturalWidth>0)cap.classList.add('cap-ready');};if(img.complete)show();else img.addEventListener('load',show,{once:true});img.addEventListener('error',()=>cap.classList.remove('cap-ready'),{once:true});});}
  prepareCaps();
  reflect();start();
@@ -82,7 +85,7 @@ detectLatestPublicApk();
  prepareCaps(next);if(url.hash){let target;try{target=document.getElementById(decodeURIComponent(url.hash.slice(1)));}catch(_){}if(target)target.scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo(0,0);}else window.scrollTo(0,0);reflect();detectLatestPublicApk();
  }catch(e){if(e.name!=='AbortError')location.assign(url.href);}finally{if(pending===ctl)pending=null;}}
  history.scrollRestoration='manual';
- document.addEventListener('click',e=>{const b=e.target.closest('[data-audio-toggle]');if(b){e.preventDefault();if(playing&&!audio.paused&&!audio.ended)stop();else{wanted=true;rememberMusic(true);audio.autoplay=true;start();reflect();}return;}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-audio-toggle]');if(b){e.preventDefault();if(playing&&!audio.paused&&!audio.ended)stop();else{wanted=true;audio.autoplay=true;start();reflect();}return;}
  const l=e.target.closest('a[href]');if(!l||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||l.hasAttribute('download')||(l.target&&l.target!=='_self'))return;
  const u=new URL(l.href,location.href);if(u.origin!==location.origin||!u.pathname.startsWith(root.pathname)||!(u.pathname.endsWith('.html')||u.pathname===root.pathname||u.pathname===root.pathname+'en/'))return;
  if(u.href===location.href)return;e.preventDefault();navigate(u,true);});

@@ -205,3 +205,30 @@
  @keyframes ew928-ornament{0%,100%{filter:brightness(1.09) saturate(1.09) contrast(1.04)}48%{filter:brightness(1.32) saturate(1.15) contrast(1.08)}}
  .brand .brand-wordmark::before{background:radial-gradient(ellipse 3.1% 21% at 7.2% 32%,#fff9f3 0%,#ffbdca99 14%,#ff315c77 40%,transparent 83%),radial-gradient(ellipse 3.3% 22% at 50% 72%,#fff 0%,#ffc3d099 14%,#ff315c77 40%,transparent 83%),radial-gradient(ellipse 3.1% 21% at 93% 32%,#fff9f3 0%,#ffbdca99 14%,#ff315c77 40%,transparent 83%)}
 }
+
+
+/* v18 — dragon-polished 928 gold and diamond-ruby title, both locales.
+   Preserve approved letterforms; optical finishing only, no layout changes. */
+.brand .brand-wordmark img,.hero .ruby-subtitle img{
+ filter:brightness(1.13) contrast(1.15) saturate(1.22) drop-shadow(0 2px 2px #200000);
+}
+@supports ((mask-image:url("subtitle-everwoven-approved-uk.webp")) or (-webkit-mask-image:url("subtitle-everwoven-approved-uk.webp"))){
+ .hero .ruby-subtitle::before{
+ content:"";display:block;position:absolute;inset:0;pointer-events:none;
+ mask:var(--everwoven-art) center/100% 100% no-repeat;
+ -webkit-mask:var(--everwoven-art) center/100% 100% no-repeat;
+ mix-blend-mode:screen;
+ background:repeating-linear-gradient(118deg,transparent 0 6%,#ffb8ca18 6.2%,#fff9efb3 6.45%,#ff607b38 6.8%,transparent 7.4% 14%);
+ background-size:240% 100%;opacity:.12;
+ }
+ .hero .ruby-subtitle::after,.brand .brand-wordmark::after{
+ background:linear-gradient(112deg,transparent 39%,#e7a13522 44%,#ffda8055 47%,#fff6d5ed 49.5%,#fffdf1f5 50%,#ffdc7388 51.2%,#d99a3c22 55%,transparent 60%);
+ background-size:320% 100%;background-position:100% 0;
+ }
+ @media(prefers-reduced-motion:no-preference){
+ .hero .ruby-subtitle::before{animation:ew928-title-facets 9.7s ease-in-out infinite}
+ .hero .ruby-subtitle::after{animation:everwoven-gold-glide 8.4s ease-in-out 1.6s infinite}
+ }
+}
+@keyframes ew928-title-facets{0%,100%{background-position:100% 0;opacity:.08}25%{opacity:.12}48%{opacity:.65}70%{background-position:0 0;opacity:.25}85%{opacity:.08}}
+@media(prefers-reduced-motion:reduce){.hero .ruby-subtitle::before{animation:none;opacity:.12}}

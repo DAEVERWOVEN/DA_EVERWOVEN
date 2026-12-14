@@ -281,8 +281,8 @@ body::before{display:none!important;}
 .hero .hero-content{box-sizing:border-box;width:100%;margin-inline:auto!important;padding-inline:clamp(12px,3vw,24px)!important;text-align:center;}
 .hero :is(h1,h2).ruby-subtitle{margin-inline:auto!important;}
 .hero :is(h1,h2).ruby-subtitle img{margin-inline:auto!important;}
-/* Ukrainian approved title has a slightly left-of-centre baked-in central ruby. Optical compensation scales with the artwork, not the viewport. */
-.hero :is(h1,h2).ruby-subtitle:lang(uk) img{transform:translateX(.75%);}
+/* Ukrainian approved title has a slightly left-of-centre baked-in central ruby. Measured from 1920px screenshot: title ruby x≈957, divider x≈953. Correct 4px at rendered 1100px width; scale with artwork. */
+.hero :is(h1,h2).ruby-subtitle:lang(uk) img{transform:translateX(.386%);}
 .hero .ornament{box-sizing:border-box;display:block;width:min(100%,520px);max-width:520px;padding:0;border:0;margin-inline:auto!important;}
 .ornament img,.ew928-divider{box-sizing:border-box;display:block;height:auto!important;max-height:none!important;object-fit:contain;object-position:center;margin-inline:auto!important;transform:none!important;filter:none!important;animation:none!important;}
 .ornament img{width:100%!important;content:url("divider-928.svg?v=434-blood");}

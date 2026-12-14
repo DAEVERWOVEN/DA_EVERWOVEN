@@ -176,3 +176,32 @@
 .hero .ornament img{animation:ew928-ornament 6.4s ease-in-out infinite}
 @keyframes ew928-ornament{0%,100%{filter:brightness(1)}48%{filter:brightness(1.25)}}
 }
+
+
+/* v17 — sitewide 928 polished yellow gold / diamond-ruby visual finish.
+   Shared by all Ukrainian and English pages. No layout or navigation changes. */
+:root{
+ --ew928-metal:linear-gradient(180deg,#fff6ce 0%,#ffe18a 22%,#efb43c 43%,#b67514 51%,#ffd46a 65%,#fff0b1 82%,#c78b24 100%);
+ --ew928-relief:drop-shadow(0 1px 0 #92550c) drop-shadow(0 2px 0 #422006) drop-shadow(0 3px 2px #160200);
+}
+.hero .hero-content{--hero-polished-gold:var(--ew928-metal);--hero-gold-relief:var(--ew928-relief)}
+.site-header{--header-polished-gold:var(--ew928-metal);--header-gold-relief:var(--ew928-relief)}
+.section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.kicker,.footer-links a,.plain-link,.doc-wrap a,.ornate-btn,.desktop-nav a,.mobile-dropdown a{
+ color:#ffda78;text-shadow:0 -1px 0 #fff2bf,0 1px 0 #ae7117,0 2px 1px #542706,0 3px 3px #160200;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.site-header .desktop-nav a,.site-header .desktop-nav a[aria-current=page],.site-header .mobile-dropdown a,.site-header .mobile-dropdown a[aria-current=page],.footer-links a,.plain-link,.doc-wrap a{
+ background-image:var(--ew928-metal);background-size:100% 1.25em;background-repeat:repeat-y;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:var(--ew928-relief);
+ }
+}
+.hero .hero-lead,.hero .hero-sub,.statement p,.feature-card p,.doc-wrap p,.doc-wrap li{color:#f5d28b}
+.header-end>.lang a{border-color:#ffe5a2 #bc842b #855317 #f6cf74}
+.header-end>.lang a[aria-current=true]{border-color:#fff1c6 #e6ab42 #ac741c #ffdb79}
+.brand .brand-wordmark img,.hero .ruby-subtitle img,.ornament img,.dropcap img{filter:brightness(1.09) saturate(1.09) contrast(1.04) drop-shadow(0 2px 2px #200000)}
+/* Preserve the original ruby-cut geometry and the transparency of frame images. */
+.ornate-btn::after,.feature-card::before,.status-inline::before,.highlight-panel::before,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after{filter:brightness(1.14) saturate(1.13) contrast(1.04) drop-shadow(0 2px 1px #160300)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes ew928-frame{0%,100%{filter:brightness(1.14) saturate(1.13) contrast(1.04) drop-shadow(0 2px 1px #160300)}45%{filter:brightness(1.38) saturate(1.15) contrast(1.06) drop-shadow(0 2px 1px #160300)}65%{filter:brightness(1.17) saturate(1.13) contrast(1.04) drop-shadow(0 2px 1px #160300)}}
+ @keyframes ew928-ornament{0%,100%{filter:brightness(1.09) saturate(1.09) contrast(1.04)}48%{filter:brightness(1.32) saturate(1.15) contrast(1.08)}}
+ .brand .brand-wordmark::before{background:radial-gradient(ellipse 3.1% 21% at 7.2% 32%,#fff9f3 0%,#ffbdca99 14%,#ff315c77 40%,transparent 83%),radial-gradient(ellipse 3.3% 22% at 50% 72%,#fff 0%,#ffc3d099 14%,#ff315c77 40%,transparent 83%),radial-gradient(ellipse 3.1% 21% at 93% 32%,#fff9f3 0%,#ffbdca99 14%,#ff315c77 40%,transparent 83%)}
+}

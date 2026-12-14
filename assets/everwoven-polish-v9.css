@@ -289,3 +289,9 @@ body::before{display:none!important;}
 .section>.ew928-divider,.statement>.ew928-divider,.interior-hero>.ew928-divider{width:min(520px,85%);max-width:100%;align-self:center;}
 .section::before,.statement::before,.interior-hero::after{background-image:url("divider-928.svg?v=434-blood")!important;background-position:center!important;}
 .hero .actions{margin-inline:auto!important;}
+
+/* 434: permanent title contrast backing, identical in UK and EN. No layout changes, no rectangular panel, no color modification to the title art. */
+.hero :is(h1,h2).ruby-subtitle{position:relative;isolation:isolate;overflow:visible!important;}
+.hero :is(h1,h2).ruby-subtitle::before{content:""!important;display:block!important;position:absolute!important;z-index:0;inset:-12% -3% -9%!important;pointer-events:none;opacity:1!important;animation:none!important;mask:none!important;-webkit-mask:none!important;mix-blend-mode:normal!important;background:radial-gradient(ellipse at 50% 48%,rgba(8,0,0,.94) 0%,rgba(10,0,0,.86) 38%,rgba(12,0,0,.60) 59%,rgba(12,0,0,.25) 75%,transparent 100%)!important;filter:blur(5px);}
+.hero :is(h1,h2).ruby-subtitle img{position:relative;z-index:1;filter:drop-shadow(0 1px 1px #120000) drop-shadow(0 3px 3px #080000) drop-shadow(0 0 5px #100000)!important;}
+@media(max-width:650px){.hero :is(h1,h2).ruby-subtitle::before{inset:-15% -2% -12%!important;filter:blur(3px);}}

@@ -300,3 +300,18 @@ body::before{display:none!important;}
 .hero .hero-eyebrow{position:relative;z-index:3;top:calc(-1 * clamp(3px,.45vw,7px));}
 .hero :is(h1,h2).ruby-subtitle::before{inset:0 -3% -9%!important;}
 @media(max-width:650px){.hero .hero-eyebrow{top:-3px;}.hero :is(h1,h2).ruby-subtitle::before{inset:0 -2% -12%!important;}}
+
+/* 434: approved bolt wordmark. Center the visible artwork on the independent app icon. */
+.site-header .brand{align-items:center;gap:14px;}
+.site-header .brand>span{display:flex;align-items:center;justify-content:center;line-height:0;min-width:0;}
+.site-header .brand .brand-wordmark{--everwoven-art:url("brand-everwoven-bolts-434.webp");display:block;position:relative;isolation:isolate;transform:none!important;width:clamp(185px,17vw,256px);margin:0;padding:0;line-height:0;}
+.site-header .brand .brand-wordmark img{display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:10/1!important;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;margin:0!important;animation:none!important;}
+/* Two independent, tightly localized gold reflections. The alpha mask keeps light on the actual metal. */
+@supports ((mask-image:url("brand-everwoven-bolts-434.webp")) or (-webkit-mask-image:url("brand-everwoven-bolts-434.webp"))){
+.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;z-index:2;mask:var(--everwoven-art) center/100% 100% no-repeat;-webkit-mask:var(--everwoven-art) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0;background-size:100% 100%;background-position:center;}
+.site-header .brand .brand-wordmark::before{background:radial-gradient(ellipse 2.4% 24% at 10% 49%,#fff9db 0%,#ffdd83a0 22%,transparent 100%),radial-gradient(ellipse 2% 30% at 48% 22%,#fff8d8 0%,#ffce65a0 23%,transparent 100%);animation:ew434-bolt-glint 5.7s ease-in-out infinite!important;}
+.site-header .brand .brand-wordmark::after{background:radial-gradient(ellipse 2.5% 24% at 90% 49%,#fff9dc 0%,#ffdf8ba0 22%,transparent 100%),radial-gradient(ellipse 2% 26% at 68% 60%,#fff8db 0%,#ffd16c90 24%,transparent 100%);animation:ew434-bolt-glint 7.1s ease-in-out 1.6s infinite!important;}
+}
+@keyframes ew434-bolt-glint{0%,25%,44%,100%{opacity:0}34%{opacity:1}39%{opacity:.18}}
+@media(max-width:650px){.site-header .brand{gap:8px}.site-header .brand .brand-wordmark{width:clamp(106px,30vw,175px)}}
+@media(prefers-reduced-motion:reduce){.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{animation:none!important;opacity:0!important;}}

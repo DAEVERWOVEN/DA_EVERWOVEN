@@ -276,3 +276,16 @@ html{background:#250402 url('dragon-leather.webp') center center/cover no-repeat
 body{background:transparent!important;}
 body::before{display:none!important;}
 .page-shell,.interior-hero{background:transparent!important;}
+
+/* 434: one common geometric axis and 928 faceted divider. The metal and gemstone relief are drawn in the SVG itself, not in a color filter. */
+.hero .hero-content{box-sizing:border-box;width:100%;margin-inline:auto!important;padding-inline:clamp(12px,3vw,24px)!important;text-align:center;}
+.hero :is(h1,h2).ruby-subtitle{margin-inline:auto!important;}
+.hero :is(h1,h2).ruby-subtitle img{margin-inline:auto!important;}
+/* Ukrainian approved title has a slightly left-of-centre baked-in central ruby. Optical compensation scales with the artwork, not the viewport. */
+.hero :is(h1,h2).ruby-subtitle:lang(uk) img{transform:translateX(.75%);}
+.hero .ornament{box-sizing:border-box;display:block;width:min(100%,520px);max-width:520px;padding:0;border:0;margin-inline:auto!important;}
+.ornament img,.ew928-divider{box-sizing:border-box;display:block;height:auto!important;max-height:none!important;object-fit:contain;object-position:center;margin-inline:auto!important;transform:none!important;filter:none!important;animation:none!important;}
+.ornament img{width:100%!important;content:url("divider-928.svg?v=434-relief");}
+.section>.ew928-divider,.statement>.ew928-divider,.interior-hero>.ew928-divider{width:min(520px,85%);max-width:100%;align-self:center;}
+.section::before,.statement::before,.interior-hero::after{background-image:url("divider-928.svg?v=434-relief")!important;background-position:center!important;}
+.hero .actions{margin-inline:auto!important;}

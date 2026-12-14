@@ -102,7 +102,7 @@ detectLatestPublicApk();
  // No glints on wordmarks, subtitle lettering or other text. Re-enable their decorative
  // gems only after the replacement art has been approved and its gem coordinates measured.
  const groups=[
- {selector:'.ornament img,.ew928-divider',type:'divider',ruby:[[548,32],[600,32],[652,32]],gold:[[110,31],[240,31],[410,30],[790,30],[960,31],[1090,31]]},
+ {selector:'.ornament img,.ew928-divider',type:'divider',ruby:[[548,44],[600,44],[652,44]],gold:[[110,43],[240,43],[410,42],[790,42],[960,43],[1090,43]]},
  {selector:'.ornate-btn',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.header-end>.audio-toggle,.header-end>.lang',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.feature-card,.status-inline,.highlight-panel',type:'frame',pseudo:'::before',source:[1420,662],slice:[90,90],ruby:[[76,38],[1344,38],[76,624],[1343,624]],gold:[[355,27],[710,27],[1065,27],[355,628],[710,628],[1065,628]]}
@@ -115,9 +115,9 @@ detectLatestPublicApk();
  function locate(el,g,px,py){
   const b=el.getBoundingClientRect();
   if(g.type==='divider'){
-   // object-fit:contain can letterbox the SVG; map its intrinsic 1200 x 64 viewBox.
-   const scale=Math.min(b.width/1200,b.height/64);
-   return [b.left+(b.width-1200*scale)/2+px*scale,b.top+(b.height-64*scale)/2+py*scale];
+   // object-fit:contain can letterbox the SVG; map its intrinsic 1200 x 88 viewBox.
+   const scale=Math.min(b.width/1200,b.height/88);
+   return [b.left+(b.width-1200*scale)/2+px*scale,b.top+(b.height-88*scale)/2+py*scale];
   }
   const s=getComputedStyle(el,g.pseudo);
   if(s.display==='none'||s.content==='none'||s.borderImageSource==='none')return null;
@@ -128,7 +128,7 @@ detectLatestPublicApk();
   return [b.left+left+sliceMap(px,g.source[0],g.slice[1],w,bl,br),b.top+top+sliceMap(py,g.source[1],g.slice[0],h,bt,bb)];
  }
  const last=[null,null];
- function prepareDividers(){document.querySelectorAll('.statement,.section,.interior-hero').forEach(el=>{if(el.querySelector(':scope > .ew928-divider'))return;const im=document.createElement('img');im.className='ew928-divider';im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-928.svg';if(el.matches('.interior-hero'))el.append(im);else el.prepend(im);});}
+ function prepareDividers(){document.querySelectorAll('.statement,.section,.interior-hero').forEach(el=>{if(el.querySelector(':scope > .ew928-divider'))return;const im=document.createElement('img');im.className='ew928-divider';im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-928.svg?v=434-relief';if(el.matches('.interior-hero'))el.append(im);else el.prepend(im);});}
  prepareDividers();new MutationObserver(prepareDividers).observe(document.body,{childList:true,subtree:true});
  function flash(kind){
   if(document.hidden||motion.matches)return;

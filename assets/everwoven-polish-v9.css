@@ -244,3 +244,11 @@
 .header-end>.audio-toggle,.header-end>.lang,.header-end>.mobile-menu>summary{flex-shrink:0}
 .ornate-btn::before,.ornate-btn::after,.feature-card::before,.feature-card::after,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after{pointer-events:none!important}
 @media(max-width:650px){.hero .actions>a.ornate-btn{min-width:0;max-width:100%;white-space:normal}.hero .actions .action-label{overflow-wrap:anywhere}}
+
+
+/* v20: no sweeping or synchronized reflections. Local randomized flares only. */
+.hero .hero-art.hero-art-approved{margin:clamp(18px,2.1vw,34px) auto 0!important;flex-shrink:0}
+.hero .hero-art.hero-art-approved picture{position:relative!important;inset:auto!important;overflow:visible!important}
+.hero .hero-art.hero-art-approved picture::before,.hero .hero-art.hero-art-approved picture::after,.brand .brand-wordmark::before,.brand .brand-wordmark::after,.hero .ruby-subtitle::before,.hero .ruby-subtitle::after{display:none!important;animation:none!important}
+.ornate-btn::after,.feature-card::before,.status-inline::before,.highlight-panel::before,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after,.hero .ornament img{animation:none!important}
+@media(max-width:650px){.hero .hero-art.hero-art-approved{margin-top:12px!important}}

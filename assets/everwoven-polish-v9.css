@@ -315,3 +315,9 @@ body::before{display:none!important;}
 @keyframes ew434-bolt-glint{0%,25%,44%,100%{opacity:0}34%{opacity:1}39%{opacity:.18}}
 @media(max-width:650px){.site-header .brand{gap:8px}.site-header .brand .brand-wordmark{width:clamp(106px,30vw,175px)}}
 @media(prefers-reduced-motion:reduce){.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{animation:none!important;opacity:0!important;}}
+
+/* 434: softer, overlapping gold reflections, preserving approved geometry and color. */
+.site-header .brand .brand-wordmark::before{animation-duration:4.4s!important;}
+.site-header .brand .brand-wordmark::after{animation-duration:5.3s!important;}
+@keyframes ew434-bolt-glint{0%,12%,66%,100%{opacity:0}36%{opacity:.77}53%{opacity:.26}}
+@media(prefers-reduced-motion:reduce){.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{animation:none!important;opacity:0!important;}}

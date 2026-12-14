@@ -252,3 +252,15 @@
 .hero .hero-art.hero-art-approved picture::before,.hero .hero-art.hero-art-approved picture::after,.brand .brand-wordmark::before,.brand .brand-wordmark::after,.hero .ruby-subtitle::before,.hero .ruby-subtitle::after{display:none!important;animation:none!important}
 .ornate-btn::after,.feature-card::before,.status-inline::before,.highlight-panel::before,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after,.hero .ornament img{animation:none!important}
 @media(max-width:650px){.hero .hero-art.hero-art-approved{margin-top:12px!important}}
+
+
+/* v21: single clean original leather surface, independently laid out panorama. */
+body{background:#280403 url("dragon-leather.webp") center center/cover fixed no-repeat!important}
+body::before,.page-shell::before{display:none!important}
+.page-shell,.hero{background:transparent!important}
+.hero{display:block!important;min-height:0!important;padding:clamp(16px,1.8vw,28px) 0 14px!important}
+.hero .hero-art.hero-art-approved{display:block!important;box-sizing:border-box!important;width:94%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;position:relative!important;inset:auto!important;transform:none!important;margin:0 auto!important;padding:0!important;border:0!important;overflow:visible!important;background:none!important;box-shadow:none!important}
+.hero .hero-art.hero-art-approved picture{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;clip-path:none!important;transform:none!important;margin:0!important;padding:0!important}
+.hero .hero-art.hero-art-approved picture img{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;filter:none!important}
+.hero .hero-content{margin:12px auto 0!important}
+@media(max-width:650px){.hero{padding-top:10px!important} .hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important} .hero .hero-content{margin-top:10px!important}}

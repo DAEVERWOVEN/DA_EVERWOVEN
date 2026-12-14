@@ -260,3 +260,23 @@ body::before{display:none!important}
 .interior-hero>.ew928-divider{width:min(550px,85%);margin:25px auto 0}
 .hero-eyebrow,.hero-lead,.hero-sub,.statement p,.feature-card p,.doc-wrap p,.doc-wrap li,.interior-hero p,.creator-credit,.status-inline p,.hero-note,.footer-disclaimer,.doc-wrap .meta,.ornate-btn,.audio-toggle,.lang a,.kicker,.mobile-menu summary{color:#f5d28b;text-shadow:0 -1px 0 #784610,0 1px 0 #6a350a,0 2px 2px #180300,0 3px 4px #100100!important}
 .section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.desktop-nav a,.mobile-dropdown a,.doc-wrap a,.plain-link{filter:drop-shadow(0 1px 0 #75410e) drop-shadow(0 2px 0 #391604) drop-shadow(0 3px 2px #110200)}
+
+
+/* 928 readable gold: opaque glyph fill, restrained dark relief, no text masks. */
+.page-shell :is(.hero-eyebrow,.hero-lead,.hero-lead.plain-intro,.hero-sub,.kicker,.section-heading,.interior-hero h1,.interior-hero p,.doc-wrap h1,.doc-wrap h2,.doc-wrap h3,.doc-wrap p,.doc-wrap li,.doc-wrap .meta,.doc-wrap a,.feature-card h3,.feature-card p,.statement p,.status-inline h2,.status-inline p,.hero-note,.footer-brand,.footer-disclaimer,.creator-credit,.plain-link,.desktop-nav a,.mobile-dropdown a,.footer-links a){
+ color:#ffdb88!important;
+ -webkit-text-fill-color:#ffdb88!important;
+ background-image:none!important;
+ background-clip:border-box!important;
+ -webkit-background-clip:border-box!important;
+ -webkit-text-stroke:0!important;
+ filter:none!important;
+ text-shadow:0 1px 0 #875015,0 2px 1px #411900,0 3px 3px #100100!important;
+}
+.page-shell :is(.hero .hero-eyebrow,.hero .hero-lead.plain-intro,.hero .hero-sub,.section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.footer-brand){color:#ffe09a!important;-webkit-text-fill-color:#ffe09a!important}
+.page-shell :is(.ornate-btn,.ornate-btn .action-label,.audio-toggle,.audio-toggle [data-audio-state],.lang a,.lang a span,.mobile-menu summary){
+ color:#ffe09a!important;-webkit-text-fill-color:#ffe09a!important;
+ -webkit-text-stroke:0!important;
+ text-shadow:0 1px 0 #875015,0 2px 1px #411900,0 3px 3px #100100!important;
+}
+.page-shell .illuminated .dropcap.cap-ready{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}

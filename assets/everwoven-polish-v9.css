@@ -234,49 +234,19 @@
 @media(prefers-reduced-motion:reduce){.hero .ruby-subtitle::before{animation:none;opacity:.12}}
 
 
-/* v19 layout guard: jewellery effects must never alter geometry. */
-.hero .hero-art.hero-art-approved{position:relative;flex:0 0 auto;display:block;height:auto!important;min-height:0;max-height:none;aspect-ratio:auto;margin:0 auto;overflow:visible}
-.hero .hero-art.hero-art-approved picture{position:relative!important;inset:auto!important;display:block;width:100%;height:auto!important;min-height:0;max-height:none;overflow:visible;clip-path:none;transform:none}
-.hero .hero-art.hero-art-approved picture img{position:static!important;inset:auto!important;display:block;width:100%;height:auto!important;max-height:none;object-fit:contain;object-position:center;transform:none;margin:0}
-.hero .hero-art.hero-art-approved::before,.hero .hero-art.hero-art-approved::after{display:none!important}
-.ew-jewel-flare{position:absolute!important;display:block!important;pointer-events:none!important;margin:0!important;padding:0!important;flex:none!important;line-height:0!important}
-.hero .actions>a.ornate-btn,.hero .actions>a.ornate-btn:hover,.hero .actions>a.ornate-btn:active{transform:none}
-.header-end>.audio-toggle,.header-end>.lang,.header-end>.mobile-menu>summary{flex-shrink:0}
-.ornate-btn::before,.ornate-btn::after,.feature-card::before,.feature-card::after,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after{pointer-events:none!important}
-@media(max-width:650px){.hero .actions>a.ornate-btn{min-width:0;max-width:100%;white-space:normal}.hero .actions .action-label{overflow-wrap:anywhere}}
 
-
-/* v20: no sweeping or synchronized reflections. Local randomized flares only. */
-.hero .hero-art.hero-art-approved{margin:clamp(18px,2.1vw,34px) auto 0!important;flex-shrink:0}
-.hero .hero-art.hero-art-approved picture{position:relative!important;inset:auto!important;overflow:visible!important}
-.hero .hero-art.hero-art-approved picture::before,.hero .hero-art.hero-art-approved picture::after,.brand .brand-wordmark::before,.brand .brand-wordmark::after,.hero .ruby-subtitle::before,.hero .ruby-subtitle::after{display:none!important;animation:none!important}
+/* Clean rebuild: exact archive leather beneath the complete framed picture. */
+html{background:#250402}
+body{background:#250402!important}
+body::before{display:none!important}
+.page-shell{background:url("leather-v3-restored.svg") center top/100% auto repeat-y!important}
+.page-shell::before{display:none!important}
+.hero{display:block!important;min-height:0!important;background:none!important;padding:24px 0 14px!important}
+.hero .hero-art.hero-art-approved{display:block!important;width:94%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;position:relative!important;inset:auto!important;aspect-ratio:auto!important;margin:0 auto!important;padding:0!important;overflow:visible!important;transform:none!important;border:0!important;background:none!important;box-shadow:none!important;line-height:0}
+.hero .hero-art.hero-art-approved picture{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;clip-path:none!important;overflow:visible!important;transform:none!important;line-height:0}
+.hero .hero-art.hero-art-approved picture img{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;transform:none!important;margin:0!important;padding:0!important;filter:none!important}
+.hero .hero-art.hero-art-approved::before,.hero .hero-art.hero-art-approved::after,.hero .hero-art.hero-art-approved picture::before,.hero .hero-art.hero-art-approved picture::after,.brand .brand-wordmark::before,.brand .brand-wordmark::after,.hero .ruby-subtitle::before,.hero .ruby-subtitle::after{display:none!important;animation:none!important}
 .ornate-btn::after,.feature-card::before,.status-inline::before,.highlight-panel::before,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after,.hero .ornament img{animation:none!important}
-@media(max-width:650px){.hero .hero-art.hero-art-approved{margin-top:12px!important}}
-
-
-/* v21: single clean original leather surface, independently laid out panorama. */
-body{background:#280403 url("dragon-leather.webp") center center/cover fixed no-repeat!important}
-body::before,.page-shell::before{display:none!important}
-.page-shell,.hero{background:transparent!important}
-.hero{display:block!important;min-height:0!important;padding:clamp(16px,1.8vw,28px) 0 14px!important}
-.hero .hero-art.hero-art-approved{display:block!important;box-sizing:border-box!important;width:94%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;position:relative!important;inset:auto!important;transform:none!important;margin:0 auto!important;padding:0!important;border:0!important;overflow:visible!important;background:none!important;box-shadow:none!important}
-.hero .hero-art.hero-art-approved picture{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;clip-path:none!important;transform:none!important;margin:0!important;padding:0!important}
-.hero .hero-art.hero-art-approved picture img{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;filter:none!important}
 .hero .hero-content{margin:12px auto 0!important}
-@media(max-width:650px){.hero{padding-top:10px!important} .hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important} .hero .hero-content{margin-top:10px!important}}
-
-
-/* v22 — archive-verified leather, independent full panorama, relocated caption. */
-body{background:#250402 url("dragon-leather.webp") center top/100% auto repeat-y!important;background-attachment:scroll!important}
-body::before,.page-shell::before{display:none!important}
-.page-shell,.hero{background:transparent!important}
-.hero{padding-top:clamp(16px,1.5vw,24px)!important}
-.hero .hero-art.hero-art-approved{margin:0 auto!important;overflow:visible!important;line-height:0!important}
-.hero .hero-art.hero-art-approved picture,.hero .hero-art.hero-art-approved picture img{height:auto!important;aspect-ratio:auto!important;overflow:visible!important;clip-path:none!important;object-fit:contain!important;line-height:0!important}
-.statement .hero-eyebrow{display:block;text-align:center;margin:16px auto 0;line-height:1.3;color:#ffda78}
-@media(max-width:650px){body{background-size:auto 100svh!important;background-position:center top!important}.hero{padding-top:10px!important}}
-
-
-/* Center the sole remaining homepage call to action. */
-.hero .actions{grid-template-columns:minmax(0,330px);width:min(100%,330px);max-width:330px;justify-content:center}
-@media(max-width:650px){.hero .actions{width:min(100%,370px);max-width:370px}}
+.hero .actions{grid-template-columns:minmax(0,330px);width:min(100%,330px);max-width:330px}
+@media(max-width:650px){.page-shell{background-size:auto 100svh!important}.hero{padding-top:10px!important}.hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important}}

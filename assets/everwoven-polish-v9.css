@@ -232,3 +232,15 @@
 }
 @keyframes ew928-title-facets{0%,100%{background-position:100% 0;opacity:.08}25%{opacity:.12}48%{opacity:.65}70%{background-position:0 0;opacity:.25}85%{opacity:.08}}
 @media(prefers-reduced-motion:reduce){.hero .ruby-subtitle::before{animation:none;opacity:.12}}
+
+
+/* v19 layout guard: jewellery effects must never alter geometry. */
+.hero .hero-art.hero-art-approved{position:relative;flex:0 0 auto;display:block;height:auto!important;min-height:0;max-height:none;aspect-ratio:auto;margin:0 auto;overflow:visible}
+.hero .hero-art.hero-art-approved picture{position:relative!important;inset:auto!important;display:block;width:100%;height:auto!important;min-height:0;max-height:none;overflow:visible;clip-path:none;transform:none}
+.hero .hero-art.hero-art-approved picture img{position:static!important;inset:auto!important;display:block;width:100%;height:auto!important;max-height:none;object-fit:contain;object-position:center;transform:none;margin:0}
+.hero .hero-art.hero-art-approved::before,.hero .hero-art.hero-art-approved::after{display:none!important}
+.ew-jewel-flare{position:absolute!important;display:block!important;pointer-events:none!important;margin:0!important;padding:0!important;flex:none!important;line-height:0!important}
+.hero .actions>a.ornate-btn,.hero .actions>a.ornate-btn:hover,.hero .actions>a.ornate-btn:active{transform:none}
+.header-end>.audio-toggle,.header-end>.lang,.header-end>.mobile-menu>summary{flex-shrink:0}
+.ornate-btn::before,.ornate-btn::after,.feature-card::before,.feature-card::after,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after{pointer-events:none!important}
+@media(max-width:650px){.hero .actions>a.ornate-btn{min-width:0;max-width:100%;white-space:normal}.hero .actions .action-label{overflow-wrap:anywhere}}

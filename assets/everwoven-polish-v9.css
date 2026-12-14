@@ -250,3 +250,13 @@ body::before{display:none!important}
 .hero .hero-content{margin:12px auto 0!important}
 .hero .actions{grid-template-columns:minmax(0,330px);width:min(100%,330px);max-width:330px}
 @media(max-width:650px){.page-shell{background-size:auto 100svh!important}.hero{padding-top:10px!important}.hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important}}
+
+
+/* 928 divider and legible embossed gold, no moving light strips. */
+.ornament img{content:url("divider-928.svg");display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #160300)!important}
+.statement::before,.section::before,.interior-hero::after{background-image:url("divider-928.svg")!important}
+.statement:has(>.ew928-divider)::before,.section:has(>.ew928-divider)::before,.interior-hero:has(>.ew928-divider)::after{display:none!important}
+.ew928-divider{display:block;width:min(460px,85%);height:auto;margin:0 auto 20px;filter:drop-shadow(0 2px 2px #160300);pointer-events:none}
+.interior-hero>.ew928-divider{width:min(550px,85%);margin:25px auto 0}
+.hero-eyebrow,.hero-lead,.hero-sub,.statement p,.feature-card p,.doc-wrap p,.doc-wrap li,.interior-hero p,.creator-credit,.status-inline p,.hero-note,.footer-disclaimer,.doc-wrap .meta,.ornate-btn,.audio-toggle,.lang a,.kicker,.mobile-menu summary{color:#f5d28b;text-shadow:0 -1px 0 #784610,0 1px 0 #6a350a,0 2px 2px #180300,0 3px 4px #100100!important}
+.section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.desktop-nav a,.mobile-dropdown a,.doc-wrap a,.plain-link{filter:drop-shadow(0 1px 0 #75410e) drop-shadow(0 2px 0 #391604) drop-shadow(0 3px 2px #110200)}

@@ -237,9 +237,9 @@
 
 /* Clean rebuild: exact archive leather beneath the complete framed picture. */
 html{background:#250402}
-body{background:#250402!important}
-body::before{display:none!important}
-.page-shell{background:url("leather-v3-restored.svg") center top/100% auto repeat-y!important}
+body{background:#250402!important;isolation:isolate}
+body::before{content:"";display:block!important;position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("dragon-leather.webp") center center/cover no-repeat!important;opacity:1!important;transform:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important}
+.page-shell{background:none!important}
 .page-shell::before{display:none!important}
 .hero{display:block!important;min-height:0!important;background:none!important;padding:24px 0 14px!important}
 .hero .hero-art.hero-art-approved{display:block!important;width:94%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;position:relative!important;inset:auto!important;aspect-ratio:auto!important;margin:0 auto!important;padding:0!important;overflow:visible!important;transform:none!important;border:0!important;background:none!important;box-shadow:none!important;line-height:0}
@@ -249,7 +249,7 @@ body::before{display:none!important}
 .ornate-btn::after,.feature-card::before,.status-inline::before,.highlight-panel::before,.header-end>.audio-toggle::after,.header-end>.lang::after,.header-end>.mobile-menu>summary::after,.hero .ornament img{animation:none!important}
 .hero .hero-content{margin:12px auto 0!important}
 .hero .actions{grid-template-columns:minmax(0,330px);width:min(100%,330px);max-width:330px}
-@media(max-width:650px){.page-shell{background-size:auto 100svh!important}.hero{padding-top:10px!important}.hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important}}
+@media(max-width:650px){.page-shell{background:none!important}.hero{padding-top:10px!important}.hero .hero-art.hero-art-approved{width:calc(100% - 12px)!important}}
 
 
 /* 928 divider and legible embossed gold, no moving light strips. */
@@ -262,21 +262,11 @@ body::before{display:none!important}
 .section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.desktop-nav a,.mobile-dropdown a,.doc-wrap a,.plain-link{filter:drop-shadow(0 1px 0 #75410e) drop-shadow(0 2px 0 #391604) drop-shadow(0 3px 2px #110200)}
 
 
-/* 928 readable gold: opaque glyph fill, restrained dark relief, no text masks. */
-.page-shell :is(.hero-eyebrow,.hero-lead,.hero-lead.plain-intro,.hero-sub,.kicker,.section-heading,.interior-hero h1,.interior-hero p,.doc-wrap h1,.doc-wrap h2,.doc-wrap h3,.doc-wrap p,.doc-wrap li,.doc-wrap .meta,.doc-wrap a,.feature-card h3,.feature-card p,.statement p,.status-inline h2,.status-inline p,.hero-note,.footer-brand,.footer-disclaimer,.creator-credit,.plain-link,.desktop-nav a,.mobile-dropdown a,.footer-links a){
- color:#ffdb88!important;
- -webkit-text-fill-color:#ffdb88!important;
- background-image:none!important;
- background-clip:border-box!important;
- -webkit-background-clip:border-box!important;
- -webkit-text-stroke:0!important;
- filter:none!important;
- text-shadow:0 1px 0 #875015,0 2px 1px #411900,0 3px 3px #100100!important;
-}
-.page-shell :is(.hero .hero-eyebrow,.hero .hero-lead.plain-intro,.hero .hero-sub,.section-heading,.interior-hero h1,.doc-wrap h2,.doc-wrap h3,.feature-card h3,.footer-brand){color:#ffe09a!important;-webkit-text-fill-color:#ffe09a!important}
-.page-shell :is(.ornate-btn,.ornate-btn .action-label,.audio-toggle,.audio-toggle [data-audio-state],.lang a,.lang a span,.mobile-menu summary){
- color:#ffe09a!important;-webkit-text-fill-color:#ffe09a!important;
- -webkit-text-stroke:0!important;
- text-shadow:0 1px 0 #875015,0 2px 1px #411900,0 3px 3px #100100!important;
+
+/* 969: restore the native game's DAEForged.GOLD and STOPS for live UI captions. The CSS face is repeated per line; do not paint the whole paragraph as one strip. Original EBGaramond-Medium typeface. */
+:root{--ew-game-gold:linear-gradient(180deg,#ffe2a0 0%,#fff3c9 13%,#b98632 32%,#f5ca68 48%,#ffe7ac 57%,#b17d2b 82%,#f0c35d 100%);--ew-game-depth:drop-shadow(.045em .105em .075em #000);}
+.page-shell :is(.hero-eyebrow,.hero-lead.plain-intro,.hero-sub,.section-heading,.interior-hero h1:not(.ruby-subtitle),.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.kicker,.desktop-nav a,.mobile-dropdown a,.footer-links a,.plain-link,.doc-wrap a,.ornate-btn .action-label,.audio-toggle [data-audio-state],.lang a>span){font-family:AtlasAction,Atlas,Georgia,serif;color:#ffe2a0;text-shadow:0 1px 1px #482005!important;}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.page-shell :is(.hero-eyebrow,.hero-lead.plain-intro,.hero-sub,.section-heading,.interior-hero h1:not(.ruby-subtitle),.doc-wrap h2,.doc-wrap h3,.feature-card h3,.status-inline h2,.footer-brand,.kicker,.desktop-nav a,.mobile-dropdown a,.footer-links a,.plain-link,.doc-wrap a,.ornate-btn .action-label,.audio-toggle [data-audio-state],.lang a>span){background-image:var(--ew-game-gold)!important;background-size:100% 1.4em;background-size:100% 1lh;background-repeat:repeat-y;background-position:0 0;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0;text-shadow:none!important;filter:var(--ew-game-depth)!important;}
 }
 .page-shell .illuminated .dropcap.cap-ready{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}

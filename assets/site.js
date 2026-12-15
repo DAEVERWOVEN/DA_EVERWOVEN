@@ -105,7 +105,6 @@ detectLatestPublicApk();
  // No glints on wordmarks, subtitle lettering or other text. Re-enable their decorative
  // gems only after the replacement art has been approved and its gem coordinates measured.
  const groups=[
- {selector:'.ornament img,.ew928-divider',type:'divider',ruby:[[600,44]],gold:[[110,44],[240,44],[400,44],[800,44],[960,44],[1090,44]]},
  {selector:'.ornate-btn',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.header-end>.audio-toggle,.header-end>.lang',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.feature-card,.status-inline,.highlight-panel',type:'frame',pseudo:'::before',source:[1420,662],slice:[90,90],ruby:[[76,38],[1344,38],[76,624],[1343,624]],gold:[[355,27],[710,27],[1065,27],[355,628],[710,628],[1065,628]]}
@@ -167,8 +166,8 @@ detectLatestPublicApk();
   document.querySelectorAll('.statement,.section,.interior-hero').forEach(el=>{
    if(el.querySelector(':scope > .ew928-divider'))return;
    const legal=/(privacy|terms)\.html$/i.test(location.pathname);
-   const variant=el.matches('.section')?'heavy':el.matches('.statement')?'fine':legal?'seal':'crown';
-   const im=document.createElement('img');im.className='ew928-divider ew928-divider--'+variant;im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-dwarven-'+variant+'.svg?v=434-forged';
+   const variant=el.matches('.section')?'heavy':el.matches('.statement')?'fine':legal?'fine':/download\.html$/i.test(location.pathname)?'long':'crown';
+   const im=document.createElement('img');im.className='ew928-divider ew928-divider--'+variant;im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-dwarven-'+variant+'.webp?v=434-approved';
    if(el.matches('.interior-hero'))el.append(im);else el.prepend(im);
   });
  }
@@ -187,7 +186,7 @@ detectLatestPublicApk();
     candidates.push({x,y,key,large:false});
    });
   });
-  document.querySelectorAll(brandOnly?'.site-header .brand-wordmark img':'.hero .ruby-subtitle img').forEach((im,j)=>{
+  document.querySelectorAll(brandOnly?'.site-header .brand-wordmark img':'.ew-unused-glint-target').forEach((im,j)=>{
    const b=im.getBoundingClientRect();if(b.width<8||b.height<5||b.bottom<=0||b.top>=innerHeight)return;
    const pts=artPoints(im,kind);if(!pts.length)return;
    const scale=Math.min(b.width/im.naturalWidth,b.height/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
@@ -255,12 +254,13 @@ detectLatestPublicApk();
  if(typeof requestAnimationFrame==='function')requestAnimationFrame(brandFrame);
  // Banner and book title have their own independent, material-masked light channels.
  const materialStates=new Map();
- const heroSelectors=['.hero-art-approved picture img','.hero .ruby-subtitle img'];
+ const heroSelectors=['.hero-art-approved picture img','.hero .ruby-subtitle img','.hero .ornament img','.ew928-divider'];
  const bannerGems=[[.024,.060,.016,.035],[.5,.061,.020,.045],[.975,.060,.016,.035],[.024,.922,.016,.038],[.5,.885,.024,.059],[.975,.922,.016,.038]];
  function makeMaterialState(im,banner){
-  const host=banner?im.closest('.hero-art-approved'):im.closest('.ruby-subtitle');
+  const divider=im.matches('.ew928-divider,.ornament img');
+  const host=banner?im.closest('.hero-art-approved'):divider?im.parentElement:im.closest('.ruby-subtitle');
   const c=document.createElement('canvas');c.className='ew-material-light';c.setAttribute('aria-hidden','true');
-  const w=Math.min(1200,im.naturalWidth),h=Math.round(w*im.naturalHeight/im.naturalWidth);
+  const w=Math.min(divider?650:1200,im.naturalWidth),h=Math.round(w*im.naturalHeight/im.naturalWidth);
   c.width=w;c.height=h;
   const source=document.createElement('canvas');source.width=w;source.height=h;
   const sc=source.getContext('2d',{willReadFrequently:true});if(!sc)return null;
@@ -268,7 +268,10 @@ detectLatestPublicApk();
   const goldMask=document.createElement('canvas'),rubyMask=document.createElement('canvas');
   goldMask.width=rubyMask.width=w;goldMask.height=rubyMask.height=h;
   const gc=goldMask.getContext('2d'),rc=rubyMask.getContext('2d'),gd=gc.createImageData(w,h),rd=rc.createImageData(w,h);
-  const pts={frame:[],word:[]};const gems=banner?bannerGems:[[.026,.40,.020,.21],[.5,.76,.028,.23],[.974,.40,.020,.21]];
+  const pts={frame:[],word:[]};
+  const dv=im.getAttribute('src')?.match(/divider-dwarven-(long|heavy|fine|crown|seal)/)?.[1];
+  const gemY={long:.545,heavy:.50,fine:.524,crown:.69,seal:.553};
+  const gems=banner?bannerGems:divider?[[.5,gemY[dv]||.53,.026,.24]]:[[.028,.51,.027,.32],[.974,.51,.027,.32]];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const i=(y*w+x)*4,u=x/w,v=y/h,R=data[i],G=data[i+1],B=data[i+2],A=data[i+3];
    if(A<100)continue;
@@ -283,17 +286,17 @@ detectLatestPublicApk();
    if(gem&&R>80&&G<R*.58){rd.data[i]=rd.data[i+1]=rd.data[i+2]=255;rd.data[i+3]=A;}
   }
   gc.putImageData(gd,0,0);rc.putImageData(rd,0,0);
-  host.querySelectorAll('.ew-material-light').forEach(n=>n.remove());host.append(c);
+  host.querySelectorAll(':scope > .ew-material-light').forEach(n=>n.remove());host.append(c);
   const temp=document.createElement('canvas');temp.width=w;temp.height=h;
-  return {im,src:im.currentSrc,c,ctx:c.getContext('2d'),temp,tctx:temp.getContext('2d'),goldMask,rubyMask,pts,gems,active:[],nextFrame:0,nextWord:0,nextGem:gems.map((_,i)=>i*250),last:0,banner};
+  return {im,src:im.currentSrc,c,ctx:c.getContext('2d'),temp,tctx:temp.getContext('2d'),goldMask,rubyMask,pts,gems,active:[],nextFrame:0,nextWord:0,nextGem:gems.map((_,i)=>i*250),last:0,banner,divider};
  }
  function materialFrame(now){
   requestAnimationFrame(materialFrame);
   for(const [im,s] of materialStates)if(!im.isConnected||im.currentSrc!==s.src){s.c.remove();materialStates.delete(im);}
   if(document.hidden)return;
-  for(const selector of heroSelectors){
-   const im=document.querySelector(selector);if(!im||!im.complete||!im.naturalWidth)continue;
-   let s=materialStates.get(im);if(!s){s=makeMaterialState(im,selector.startsWith('.hero-art'));if(!s)continue;materialStates.set(im,s);}
+  for(const im of document.querySelectorAll(heroSelectors.join(','))){
+   if(!im.complete||!im.naturalWidth)continue;
+   let s=materialStates.get(im);if(!s){s=makeMaterialState(im,im.matches('.hero-art-approved picture img'));if(!s)continue;materialStates.set(im,s);}
    if(now-s.last<33)continue;s.last=now;
    const b=im.getBoundingClientRect(),hb=s.c.parentElement.getBoundingClientRect();
    Object.assign(s.c.style,{left:(b.left-hb.left)+'px',top:(b.top-hb.top)+'px',width:b.width+'px',height:b.height+'px'});
@@ -304,7 +307,7 @@ detectLatestPublicApk();
    function add(kind,point,radius){s.active.push({kind,x:point[0]*w,y:point[1]*h,radius,start:now,life:rand(1350,2350),power:rand(.70,1)});}
    function pick(list){return list[Math.floor(Math.random()*list.length)];}
    if(now>=s.nextFrame&&s.pts.frame.length){add(1,pick(s.pts.frame),w*rand(.018,.037));s.nextFrame=now+rand(240,420);}
-   if(now>=s.nextWord&&s.pts.word.length){add(1,pick(s.pts.word),w*rand(.022,.043));s.nextWord=now+rand(230,410);}
+   if(now>=s.nextWord&&s.pts.word.length){add(1,pick(s.pts.word),w*rand(.022,.043));s.nextWord=now+(s.divider?rand(400,800):rand(230,410));}
    for(let i=0;i<s.gems.length;i++)if(now>=s.nextGem[i]){
     const g=s.gems[i];add(0,[g[0]+rand(-.22,.22)*g[2],g[1]+rand(-.22,.22)*g[3]],w*g[2]*1.6);s.nextGem[i]=now+rand(1800,3700);
    }

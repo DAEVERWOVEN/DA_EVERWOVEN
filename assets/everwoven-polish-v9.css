@@ -347,3 +347,18 @@ body::before{display:none!important;}
 .hero .hero-art.hero-art-approved,.hero .ruby-subtitle{position:relative!important;isolation:isolate;}
 .ew-material-light{position:absolute!important;display:block;pointer-events:none!important;z-index:5;mix-blend-mode:screen;margin:0!important;padding:0!important;border:0!important;transform:none!important;}
 @media(prefers-reduced-motion:reduce){.ew-material-light{display:none!important;}}
+
+/* Approved raster dwarf ornaments, no generated vector placeholders. Original title lettering is contour-separated, with all original pixels preserved above the cut. */
+.hero :is(h1,h2).ruby-subtitle img{height:auto!important;aspect-ratio:auto!important;transform:none!important;object-fit:contain!important;}
+.hero .ruby-subtitle:lang(uk){--everwoven-art:url("subtitle-everwoven-clean-uk.svg");}
+.hero .ruby-subtitle:lang(en){--everwoven-art:url("subtitle-everwoven-clean-en.svg");}
+.hero .ornament{position:relative!important;box-sizing:border-box;width:min(620px,76%)!important;max-width:100%!important;margin:4px auto 14px!important;line-height:0;}
+.hero .ornament img,.ew928-divider{content:normal!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important;filter:none!important;animation:none!important;}
+.section,.statement,.interior-hero{position:relative;}
+.section>.ew928-divider--heavy{width:min(550px,85%)!important;margin:0 auto 18px!important;}
+.statement>.ew928-divider--fine{width:min(430px,80%)!important;margin:0 auto 18px!important;}
+.interior-hero>.ew928-divider--crown{width:min(540px,84%)!important;margin:24px auto 0!important;}
+.interior-hero>.ew928-divider--long{width:min(570px,86%)!important;margin:24px auto 0!important;}
+.interior-hero>.ew928-divider--fine{width:min(390px,75%)!important;margin:22px auto 0!important;}
+.section::before,.statement::before,.interior-hero::after{display:none!important;background:none!important;}
+@media(max-width:650px){.hero .ornament{width:78%!important;margin:2px auto 10px!important;}.section>.ew928-divider--heavy,.statement>.ew928-divider--fine{margin-bottom:12px!important;}}

@@ -362,3 +362,29 @@ body::before{display:none!important;}
 .interior-hero>.ew928-divider--fine{width:min(390px,75%)!important;margin:22px auto 0!important;}
 .section::before,.statement::before,.interior-hero::after{display:none!important;background:none!important;}
 @media(max-width:650px){.hero .ornament{width:78%!important;margin:2px auto 10px!important;}.section>.ew928-divider--heavy,.statement>.ew928-divider--fine{margin-bottom:12px!important;}}
+
+/* 434 approved three-ruby mobile menu. Preserve the original button frame and interaction. */
+.header-end>.mobile-menu>summary .menu-ruby-stack{display:block;position:relative;flex:0 0 auto;height:calc(var(--control-height,44px) - 6px);width:auto;aspect-ratio:25/96;max-height:100%;line-height:0;pointer-events:none;isolation:isolate;}
+.header-end>.mobile-menu>summary .menu-ruby-stack>img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;max-height:none;padding:0;margin:0;border:0;box-shadow:none;filter:none;transform:none;}
+.menu-ruby-light{position:absolute;inset:0;display:block;pointer-events:none;opacity:0;mix-blend-mode:screen;mask:url("menu-rubies-434.webp") center/100% 100% no-repeat;-webkit-mask:url("menu-rubies-434.webp") center/100% 100% no-repeat;background:radial-gradient(ellipse 54% 12% at 50% var(--gem-y),#fff5d6 0%,#ff5c2799 29%,#ffbd422d 60%,transparent 100%);}
+.menu-ruby-light:nth-of-type(1){--gem-y:16.3%}.menu-ruby-light:nth-of-type(2){--gem-y:50%}.menu-ruby-light:nth-of-type(3){--gem-y:83.7%}
+@media(prefers-reduced-motion:reduce){.menu-ruby-light{display:none!important}}
+/* Portrait: centered controls, existing brand placement. */
+@media(max-width:650px) and (orientation:portrait){
+ .site-header .header-inner>.header-end{width:100%;margin-inline:0;justify-content:center;}
+}
+/* Landscape phones: brand and music share a left column; languages/menu form the right group. */
+@media (orientation:landscape) and (max-height:650px) and (max-width:1100px) and (pointer:coarse){
+ .site-header .header-inner{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content max-content;grid-template-rows:auto auto;align-items:center;column-gap:clamp(10px,2vw,20px);row-gap:7px;padding:7px max(15px,env(safe-area-inset-right)) 9px max(15px,env(safe-area-inset-left));min-height:0;}
+ .site-header .header-inner>.brand{grid-column:1;grid-row:1;justify-self:center;margin:0;}
+ .site-header .header-inner>.desktop-nav{display:none!important;}
+ .site-header .header-inner>.header-end{display:contents!important;--control-width:clamp(120px,19vw,166px);--control-height:38px;}
+ .site-header .header-end>.audio-toggle{grid-column:1;grid-row:2;justify-self:center;margin:0;}
+ .site-header .header-end>.lang{grid-column:3;grid-row:2;justify-self:end;margin:0;}
+ .site-header .header-end>.mobile-menu{display:block!important;position:relative;grid-column:4;grid-row:2;justify-self:end;margin:0;}
+ .site-header .header-end>.mobile-menu>summary{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--control-height);height:var(--control-height);min-height:var(--control-height);max-height:var(--control-height);padding:0;margin:0;border:0;list-style:none;border-radius:5px;overflow:visible;background:linear-gradient(#8d19083b,#4c0706a8),url("blood_texture.webp") center/cover;}
+ .site-header .header-end>.mobile-menu>summary::-webkit-details-marker{display:none}
+ .site-header .header-end>.mobile-menu>summary::marker{content:""}
+ .site-header .header-end>.mobile-menu>summary::after{content:"";position:absolute;inset:-3px;z-index:2;border:9px solid transparent;border-image:url("frame_control_2_sides.webp") 120 160 120 160 stretch;pointer-events:none;}
+ .site-header .header-end>.mobile-menu>.mobile-dropdown{right:0;top:calc(var(--control-height) + 9px);}
+}

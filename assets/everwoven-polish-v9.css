@@ -373,13 +373,13 @@ body::before{display:none!important;}
 /* 434 — approved material vocabulary: BLOOD for every button, OBSIDIAN for the
    header itself. No synthetic red paint, no extra frame around the three gems. */
 .site-header .header-end>.audio-toggle,
-.site-header .header-end>.lang,
-.site-header .header-end>.lang a,
-.site-header .header-end>.lang a:not([aria-current="true"]),
 .site-header .header-end>.lang a[aria-current="true"]{
  background:url("blood_texture.webp") center/180px auto repeat!important;
 }
-.site-header .header-end>.lang a:not([aria-current="true"]){background-image:linear-gradient(#0002,#0002),url("blood_texture.webp")!important;background-size:auto,180px auto!important;}
+.site-header .header-end>.lang,
+.site-header .header-end>.lang a:not([aria-current="true"]){
+ background:url("obsidian_texture.webp") center/240px auto repeat!important;
+}
 .site-header .header-end>.audio-toggle[data-playback="off"],.site-header .header-end>.audio-toggle[data-playback="blocked"],.site-header .header-end>.audio-toggle[aria-pressed="false"]{background:url("obsidian_texture.webp") center/240px auto repeat!important;}
 .site-header .header-end>.audio-toggle[data-playback="on"][aria-pressed="true"]{background:url("blood_texture.webp") center/180px auto repeat!important;}
 .page-shell :is(.ornate-btn,.ornate-btn--outline,.stone-btn,.blood-btn)::before{

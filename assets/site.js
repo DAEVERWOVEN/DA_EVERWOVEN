@@ -343,3 +343,19 @@ detectLatestPublicApk();
 
 
 })();
+
+/* Native details keeps keyboard accessibility; delegated closing survives soft navigation. */
+(()=>{
+ document.addEventListener('click',e=>{
+  if(!(e.target instanceof Element))return;
+  for(const menu of document.querySelectorAll('.site-header .mobile-menu[open]')){
+   if(!menu.contains(e.target)||e.target.closest('.mobile-dropdown a'))menu.open=false;
+  }
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const menu=document.querySelector('.site-header .mobile-menu[open]');
+  if(!menu)return;
+  menu.open=false;menu.querySelector('summary')?.focus();e.preventDefault();
+ });
+})();

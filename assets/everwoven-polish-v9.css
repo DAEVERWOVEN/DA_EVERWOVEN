@@ -376,8 +376,7 @@ body::before{display:none!important;}
 .site-header .header-end>.lang,
 .site-header .header-end>.lang a,
 .site-header .header-end>.lang a:not([aria-current="true"]),
-.site-header .header-end>.lang a[aria-current="true"],
-.site-header .mobile-dropdown a{
+.site-header .header-end>.lang a[aria-current="true"]{
  background:url("blood_texture.webp") center/180px auto repeat!important;
 }
 .site-header .header-end>.lang a:not([aria-current="true"]){background-image:linear-gradient(#0002,#0002),url("blood_texture.webp")!important;background-size:auto,180px auto!important;}
@@ -401,7 +400,7 @@ body::before{display:none!important;}
  height:calc(var(--control-height,40px) - 2px);max-height:calc(100% - 2px);width:auto;aspect-ratio:25/96;
 }
 .site-header .header-end>.mobile-menu>summary:focus-visible{outline:2px solid #ffe0a1;outline-offset:1px}
-.site-header .header-end>.mobile-menu>.mobile-dropdown{left:50%;right:auto;transform:translateX(-50%);top:calc(max(44px,var(--control-height,40px)) + 6px);width:min(230px,calc(100vw - 32px));box-sizing:border-box;}
+
 /* Both mobile orientations: identical lateral columns and a centered ruby menu.
    Language control under the brand; music on the opposite side, mirrored. */
 @media(max-width:650px),(orientation:landscape) and (max-height:650px) and (max-width:1100px) and (pointer:coarse){
@@ -435,4 +434,38 @@ body::before{display:none!important;}
 @media(orientation:landscape) and (max-height:650px) and (max-width:1100px) and (pointer:coarse){
  .site-header .header-inner{grid-template-columns:minmax(0,clamp(156px,24vw,250px)) minmax(44px,1fr) minmax(0,clamp(156px,24vw,250px));column-gap:10px;row-gap:4px;}
  .site-header .header-inner>.header-end{--control-width:clamp(140px,20vw,180px);--control-height:40px;}
+}
+
+/* 434: compact right-edge navigation, anchored to the header, not a central modal. */
+.site-header .header-inner{position:relative;}
+.site-header .header-end,.site-header .header-end>.mobile-menu{position:static!important;}
+.site-header .header-end>.mobile-menu>.mobile-dropdown{
+ position:absolute;z-index:80;left:auto!important;right:var(--side-inset,16px)!important;
+ top:calc(100% + 3px)!important;transform:none!important;
+ width:max-content!important;min-width:0!important;max-width:calc(100% - 32px)!important;
+ max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px);
+ box-sizing:border-box;overflow-y:auto;overflow-x:hidden;
+ display:flex;flex-direction:column;gap:1px;padding:5px 7px!important;
+ background:url("obsidian_texture.webp") center/240px auto repeat!important;
+ border:1px solid #d2a057;border-radius:4px;box-shadow:0 5px 14px #0009;
+}
+.site-header .header-end>.mobile-menu:not([open])>.mobile-dropdown{display:none!important;}
+.site-header .header-end>.mobile-menu>.mobile-dropdown>a{
+ position:relative;isolation:isolate;display:flex;align-items:center;
+ min-height:32px;box-sizing:border-box;margin:0!important;padding:4px 8px!important;
+ font-size:clamp(13px,3.6vw,15px)!important;line-height:1.25!important;
+ white-space:nowrap;text-align:left;border-radius:2px;
+ background-image:var(--ew-game-gold)!important;background-size:100% 1lh!important;
+ background-repeat:repeat-y!important;background-clip:text!important;-webkit-background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+.site-header .header-end>.mobile-menu>.mobile-dropdown>a:is(:hover,:focus-visible,[aria-current="page"])::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:2px;
+ background:url("blood_texture.webp") center/180px auto repeat;opacity:.15;
+ box-shadow:inset 0 0 0 1px #b7803855;
+}
+.site-header .header-end>.mobile-menu>.mobile-dropdown>a:focus-visible{outline:1px solid #e9bd71;outline-offset:-1px;}
+@media(orientation:landscape) and (max-height:650px){
+ .site-header .header-end>.mobile-menu>.mobile-dropdown{max-height:calc(100dvh - 115px);gap:0;padding-block:3px!important;}
+ .site-header .header-end>.mobile-menu>.mobile-dropdown>a{min-height:29px;font-size:13px!important;padding-block:3px!important;}
 }

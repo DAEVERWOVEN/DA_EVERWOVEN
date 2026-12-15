@@ -105,7 +105,7 @@ detectLatestPublicApk();
  // No glints on wordmarks, subtitle lettering or other text. Re-enable their decorative
  // gems only after the replacement art has been approved and its gem coordinates measured.
  const groups=[
- {selector:'.ornament img,.ew928-divider',type:'divider',ruby:[[548,44],[600,44],[652,44]],gold:[[110,43],[240,43],[410,42],[790,42],[960,43],[1090,43]]},
+ {selector:'.ornament img,.ew928-divider',type:'divider',ruby:[[600,44]],gold:[[110,44],[240,44],[400,44],[800,44],[960,44],[1090,44]]},
  {selector:'.ornate-btn',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.header-end>.audio-toggle,.header-end>.lang',type:'frame',pseudo:'::after',source:[1864,558],slice:[120,160],ruby:[[69,286],[1793,284]],gold:[[466,18],[932,18],[1398,18],[466,528],[932,528],[1398,528]]},
  {selector:'.feature-card,.status-inline,.highlight-panel',type:'frame',pseudo:'::before',source:[1420,662],slice:[90,90],ruby:[[76,38],[1344,38],[76,624],[1343,624]],gold:[[355,27],[710,27],[1065,27],[355,628],[710,628],[1065,628]]}
@@ -147,13 +147,13 @@ detectLatestPublicApk();
     if(d[i+3]<225)continue;
     if(banner&&u>.065&&u<.935&&v>.09&&v<.70)continue;
     const gold=r>185&&g>105&&g>r*.55&&b<g*.85&&r>b*1.25;
-    const ruby=!brand&&r>185&&g<r*.42&&b<r*.36&&g>22;
+    const ruby=r>115&&g<r*.43&&b<r*.48&&g>8&&(!brand||(Math.abs(u-.5)<.038&&(Math.abs(v-.29)<.075||Math.abs(v-.73)<.075)));
     if(!gold&&!ruby)continue;
     // Keep red reflections on gem-like highlights close to bright gold or white facets,
     // not on the general red leather or cloth.
     if(ruby){
      let nearby=false;for(let dy=-2;dy<=2;dy+=2)for(let dx=-2;dx<=2;dx+=2){const j=((y+dy)*w+x+dx)*4;if(d[j]>205&&d[j+1]>125&&d[j+2]<d[j+1]*.95)nearby=true;}
-     if(!nearby)continue;
+     if(!nearby&&!brand)continue;
      if(banner&&u>.13&&u<.87&&v>.12&&v<.83)continue;
     }
     if(gold)points[1].push([u,v]);else points[0].push([u,v]);
@@ -163,12 +163,12 @@ detectLatestPublicApk();
   return cache.points[kind];
  }
  const last=[null,null];
- function prepareDividers(){document.querySelectorAll('.statement,.section,.interior-hero').forEach(el=>{if(el.querySelector(':scope > .ew928-divider'))return;const im=document.createElement('img');im.className='ew928-divider';im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-928.svg?v=434-blood';if(el.matches('.interior-hero'))el.append(im);else el.prepend(im);});}
+ function prepareDividers(){document.querySelectorAll('.statement,.section,.interior-hero').forEach(el=>{if(el.querySelector(':scope > .ew928-divider'))return;const im=document.createElement('img');im.className='ew928-divider';im.alt='';im.setAttribute('aria-hidden','true');im.src='/DA_EVERWOVEN/assets/divider-dwarven-'+(el.matches('.section')?'heavy':el.matches('.statement')?'fine':'long')+'.svg';if(el.matches('.interior-hero'))el.append(im);else el.prepend(im);});}
  prepareDividers();new MutationObserver(prepareDividers).observe(document.body,{childList:true,subtree:true});
- function flash(kind){
+ function flash(kind,brandOnly=false){
   if(document.hidden||motion.matches)return;
   const candidates=[];
-  for(const g of groups)document.querySelectorAll(g.selector).forEach((el,j)=>{
+  if(!brandOnly)for(const g of groups)document.querySelectorAll(g.selector).forEach((el,j)=>{
    const b=el.getBoundingClientRect();if(b.width<8||b.height<8||b.bottom<=0||b.top>=innerHeight||getComputedStyle(el).visibility==='hidden')return;
    (kind===0?g.ruby:g.gold).forEach(([px,py],i)=>{
     const p=locate(el,g,px,py);if(!p)return;
@@ -178,7 +178,7 @@ detectLatestPublicApk();
     candidates.push({x,y,key,large:false});
    });
   });
-  document.querySelectorAll('.hero-art-approved picture img,.hero .ruby-subtitle img,.site-header .brand-wordmark img').forEach((im,j)=>{
+  document.querySelectorAll(brandOnly?'.site-header .brand-wordmark img':'.hero-art-approved picture img,.hero .ruby-subtitle img').forEach((im,j)=>{
    const b=im.getBoundingClientRect();if(b.width<8||b.height<5||b.bottom<=0||b.top>=innerHeight)return;
    const pts=artPoints(im,kind);if(!pts.length)return;
    const scale=Math.min(b.width/im.naturalWidth,b.height/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
@@ -189,16 +189,17 @@ detectLatestPublicApk();
   const pool=art.length&&frames.length?(Math.random()<.50?art:frames):candidates;
   const c=pool[Math.floor(Math.random()*pool.length)];last[kind]=c.key;
   const s=document.createElement('span');s.className='ew-local-glint';s.setAttribute('aria-hidden','true');
-  const size=c.large?rand(13,25):rand(7,15);
+  const size=brandOnly?rand(8,14):c.large?rand(13,25):rand(7,15);
   Object.assign(s.style,{left:c.x+'px',top:c.y+'px',width:size+'px',height:size+'px'});
   s.style.setProperty('--ew-glint-tint',kind===0?'#ff3a12b0':'#ffe5a2b0');
   s.style.setProperty('--ew-glint-soft',kind===0?'#f51b0038':'#ffd56845');
   document.body.append(s);
-  const a=s.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.4)'},{opacity:rand(.48,.83),transform:'translate(-50%,-50%) scale(1)',offset:.32},{opacity:0,transform:'translate(-50%,-50%) scale(.65)'}],{duration:rand(1000,1800),easing:'ease-in-out'});
+  const a=s.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.4)'},{opacity:brandOnly?rand(.72,.95):rand(.48,.83),transform:'translate(-50%,-50%) scale(1)',offset:.32},{opacity:0,transform:'translate(-50%,-50%) scale(.65)'}],{duration:rand(1000,1800),easing:'ease-in-out'});
   a.onfinish=()=>s.remove();a.oncancel=()=>s.remove();
  }
  function loop(kind){flash(kind);setTimeout(()=>loop(kind),kind===0?rand(650,1250):rand(350,850));}
  const clear=()=>document.querySelectorAll('.ew-local-glint').forEach(el=>el.remove());
  addEventListener('scroll',clear,{passive:true});addEventListener('resize',clear,{passive:true});
- if(typeof Element.prototype.animate==='function'){setTimeout(()=>loop(0),500);setTimeout(()=>loop(1),900);}
+ function brandLoop(kind){flash(kind,true);setTimeout(()=>brandLoop(kind),kind===0?rand(950,1700):rand(380,700));}
+ if(typeof Element.prototype.animate==='function'){setTimeout(()=>loop(0),500);setTimeout(()=>loop(1),900);setTimeout(()=>brandLoop(1),250);setTimeout(()=>brandLoop(0),700);}
 })();

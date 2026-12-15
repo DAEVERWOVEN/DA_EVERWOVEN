@@ -321,3 +321,15 @@ body::before{display:none!important;}
 .site-header .brand .brand-wordmark::after{animation-duration:5.3s!important;}
 @keyframes ew434-bolt-glint{0%,12%,66%,100%{opacity:0}36%{opacity:.77}53%{opacity:.26}}
 @media(prefers-reduced-motion:reduce){.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{animation:none!important;opacity:0!important;}}
+
+/* 434: clean dwarven brand, no baked or CSS fixed-point light effects. Runtime randomizer only. */
+.site-header .brand .brand-wordmark{--everwoven-art:url("brand-everwoven-dwarven-434.webp");width:clamp(170px,15vw,216px);transform:none!important;filter:none!important;}
+.site-header .brand .brand-wordmark img{aspect-ratio:280/94!important;filter:none!important;animation:none!important;}
+.site-header .brand .brand-wordmark::before,.site-header .brand .brand-wordmark::after{content:none!important;display:none!important;animation:none!important;}
+@media(max-width:650px){.site-header .brand .brand-wordmark{width:clamp(106px,30vw,150px)}}
+.hero .ornament{width:min(660px,88%);max-width:100%;}
+.hero .ornament img{content:normal!important;}
+.section>.ew928-divider{width:min(550px,85%);}
+.statement>.ew928-divider{width:min(430px,80%);}
+.interior-hero>.ew928-divider{width:min(620px,88%);}
+.section::before,.statement::before,.interior-hero::after{background-image:none!important;}

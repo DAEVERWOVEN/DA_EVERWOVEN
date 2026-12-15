@@ -53,7 +53,7 @@ detectLatestPublicApk();
  // Music defaults to enabled on a fresh visit. An explicit mute lasts for this document,
  // including all soft-navigation routes. Do not restore stale mute flags from old builds.
  const toggle=()=>document.querySelector('[data-audio-toggle]');
- function reflect(){const b=toggle();if(!b)return;const l=b.querySelector('[data-audio-state]');const audible=playing&&!audio.paused&&!audio.ended;const uk=document.documentElement.lang.startsWith('uk');b.setAttribute('aria-pressed',String(audible));b.classList.toggle('audio-toggle--on',audible);b.dataset.playback=audible?'on':wanted&&blocked?'blocked':'off';if(l)l.textContent=audible?b.dataset.textOn:!wanted?b.dataset.textOff:blocked?(uk?'Музика: старт':'Music: play'):(uk?'Музика: …':'Music: …');b.title=wanted&&blocked?(uk?'Браузер очікує першого натискання для запуску музики':'Click to allow music playback'):b.getAttribute('aria-label');}
+ function reflect(){const b=toggle();if(!b)return;const l=b.querySelector('[data-audio-state]');const audible=playing&&!audio.paused&&!audio.ended;b.setAttribute('aria-pressed',String(audible));b.classList.toggle('audio-toggle--on',audible);b.dataset.playback=audible?'on':'off';if(l)l.textContent=audible?b.dataset.textOn:b.dataset.textOff;b.title=b.getAttribute('aria-label');}
  audio.volume=.5;audio.muted=false;audio.loop=false;audio.preload='auto';audio.autoplay=wanted;
  if(audio.src!==tracks[0])audio.src=tracks[0];
  // The playing event or successful play() promise confirms actual playback.

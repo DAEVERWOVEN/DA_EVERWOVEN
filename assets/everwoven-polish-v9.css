@@ -342,3 +342,8 @@ body::before{display:none!important;}
 .section>.ew928-divider--heavy{width:min(550px,85%)!important;}
 .statement>.ew928-divider--fine{width:min(430px,80%)!important;}
 .hero .ornament{width:min(660px,88%);}
+
+/* 434 living banner: no baked pixels changed; independent light overlays. */
+.hero .hero-art.hero-art-approved,.hero .ruby-subtitle{position:relative!important;isolation:isolate;}
+.ew-material-light{position:absolute!important;display:block;pointer-events:none!important;z-index:5;mix-blend-mode:screen;margin:0!important;padding:0!important;border:0!important;transform:none!important;}
+@media(prefers-reduced-motion:reduce){.ew-material-light{display:none!important;}}

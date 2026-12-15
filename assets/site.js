@@ -187,7 +187,7 @@ detectLatestPublicApk();
     candidates.push({x,y,key,large:false});
    });
   });
-  document.querySelectorAll(brandOnly?'.site-header .brand-wordmark img':'.hero-art-approved picture img,.hero .ruby-subtitle img').forEach((im,j)=>{
+  document.querySelectorAll(brandOnly?'.site-header .brand-wordmark img':'.hero .ruby-subtitle img').forEach((im,j)=>{
    const b=im.getBoundingClientRect();if(b.width<8||b.height<5||b.bottom<=0||b.top>=innerHeight)return;
    const pts=artPoints(im,kind);if(!pts.length)return;
    const scale=Math.min(b.width/im.naturalWidth,b.height/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
@@ -253,4 +253,77 @@ detectLatestPublicApk();
  }
  if(typeof Element.prototype.animate==='function'){setTimeout(()=>loop(0),500);setTimeout(()=>loop(1),900);}
  if(typeof requestAnimationFrame==='function')requestAnimationFrame(brandFrame);
+ // Banner and book title have their own independent, material-masked light channels.
+ const materialStates=new Map();
+ const heroSelectors=['.hero-art-approved picture img','.hero .ruby-subtitle img'];
+ const bannerGems=[[.024,.060,.016,.035],[.5,.061,.020,.045],[.975,.060,.016,.035],[.024,.922,.016,.038],[.5,.885,.024,.059],[.975,.922,.016,.038]];
+ function makeMaterialState(im,banner){
+  const host=banner?im.closest('.hero-art-approved'):im.closest('.ruby-subtitle');
+  const c=document.createElement('canvas');c.className='ew-material-light';c.setAttribute('aria-hidden','true');
+  const w=Math.min(1200,im.naturalWidth),h=Math.round(w*im.naturalHeight/im.naturalWidth);
+  c.width=w;c.height=h;
+  const source=document.createElement('canvas');source.width=w;source.height=h;
+  const sc=source.getContext('2d',{willReadFrequently:true});if(!sc)return null;
+  let data;try{sc.drawImage(im,0,0,w,h);data=sc.getImageData(0,0,w,h).data;}catch(e){return null;}
+  const goldMask=document.createElement('canvas'),rubyMask=document.createElement('canvas');
+  goldMask.width=rubyMask.width=w;goldMask.height=rubyMask.height=h;
+  const gc=goldMask.getContext('2d'),rc=rubyMask.getContext('2d'),gd=gc.createImageData(w,h),rd=rc.createImageData(w,h);
+  const pts={frame:[],word:[]};const gems=banner?bannerGems:[[.026,.40,.020,.21],[.5,.76,.028,.23],[.974,.40,.020,.21]];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=(y*w+x)*4,u=x/w,v=y/h,R=data[i],G=data[i+1],B=data[i+2],A=data[i+3];
+   if(A<100)continue;
+   const frame=banner&&(u<.034||u>.966||v<.059||v>.929||(Math.abs(u-.5)<.11&&v<.12));
+   const word=banner?((u>.24&&u<.76&&v>.615&&v<.865)||(u>.19&&u<.81&&v>.738&&v<.917)):true;
+   const gem=gems.find(g=>Math.abs(u-g[0])/g[2]+Math.abs(v-g[1])/g[3]<1);
+   if((frame||word)&&!gem&&R>155&&G>84&&G/R>.52&&B/G<.79){
+    const a=Math.min(255,Math.max(0,(G/R-.49)*1000))*A/255;
+    gd.data[i]=gd.data[i+1]=gd.data[i+2]=255;gd.data[i+3]=a;
+    if(x%3===0&&y%3===0&&a>145)(frame?pts.frame:pts.word).push([u,v]);
+   }
+   if(gem&&R>80&&G<R*.58){rd.data[i]=rd.data[i+1]=rd.data[i+2]=255;rd.data[i+3]=A;}
+  }
+  gc.putImageData(gd,0,0);rc.putImageData(rd,0,0);
+  host.querySelectorAll('.ew-material-light').forEach(n=>n.remove());host.append(c);
+  const temp=document.createElement('canvas');temp.width=w;temp.height=h;
+  return {im,src:im.currentSrc,c,ctx:c.getContext('2d'),temp,tctx:temp.getContext('2d'),goldMask,rubyMask,pts,gems,active:[],nextFrame:0,nextWord:0,nextGem:gems.map((_,i)=>i*250),last:0,banner};
+ }
+ function materialFrame(now){
+  requestAnimationFrame(materialFrame);
+  for(const [im,s] of materialStates)if(!im.isConnected||im.currentSrc!==s.src){s.c.remove();materialStates.delete(im);}
+  if(document.hidden)return;
+  for(const selector of heroSelectors){
+   const im=document.querySelector(selector);if(!im||!im.complete||!im.naturalWidth)continue;
+   let s=materialStates.get(im);if(!s){s=makeMaterialState(im,selector.startsWith('.hero-art'));if(!s)continue;materialStates.set(im,s);}
+   if(now-s.last<33)continue;s.last=now;
+   const b=im.getBoundingClientRect(),hb=s.c.parentElement.getBoundingClientRect();
+   Object.assign(s.c.style,{left:(b.left-hb.left)+'px',top:(b.top-hb.top)+'px',width:b.width+'px',height:b.height+'px'});
+   const {ctx,tctx,temp,goldMask,rubyMask}=s,w=s.c.width,h=s.c.height;
+   ctx.clearRect(0,0,w,h);
+   if(motion.matches||b.bottom<0||b.top>innerHeight){s.active=[];continue;}
+   s.active=s.active.filter(p=>now-p.start<p.life);
+   function add(kind,point,radius){s.active.push({kind,x:point[0]*w,y:point[1]*h,radius,start:now,life:rand(1350,2350),power:rand(.70,1)});}
+   function pick(list){return list[Math.floor(Math.random()*list.length)];}
+   if(now>=s.nextFrame&&s.pts.frame.length){add(1,pick(s.pts.frame),w*rand(.018,.037));s.nextFrame=now+rand(240,420);}
+   if(now>=s.nextWord&&s.pts.word.length){add(1,pick(s.pts.word),w*rand(.022,.043));s.nextWord=now+rand(230,410);}
+   for(let i=0;i<s.gems.length;i++)if(now>=s.nextGem[i]){
+    const g=s.gems[i];add(0,[g[0]+rand(-.22,.22)*g[2],g[1]+rand(-.22,.22)*g[3]],w*g[2]*1.6);s.nextGem[i]=now+rand(1800,3700);
+   }
+   for(const kind of [0,1]){
+    tctx.clearRect(0,0,w,h);tctx.globalCompositeOperation='source-over';
+    for(const p of s.active)if(p.kind===kind){
+     const a=Math.sin(Math.PI*(now-p.start)/p.life)*p.power;if(a<=0)continue;
+     tctx.save();tctx.translate(p.x,p.y);tctx.scale(kind===1?1.65:1,1);
+     const g=tctx.createRadialGradient(0,0,0,0,0,p.radius);
+     g.addColorStop(0,kind===1?'rgba(255,255,235,1)':'rgba(255,210,157,1)');
+     g.addColorStop(.22,kind===1?'rgba(255,229,133,.88)':'rgba(255,54,20,.92)');
+     g.addColorStop(.60,kind===1?'rgba(255,198,50,.35)':'rgba(255,12,0,.35)');
+     g.addColorStop(1,'rgba(255,150,0,0)');
+     tctx.globalAlpha=a;tctx.fillStyle=g;tctx.fillRect(-p.radius,-p.radius,p.radius*2,p.radius*2);tctx.restore();
+    }
+    tctx.globalAlpha=1;tctx.globalCompositeOperation='destination-in';tctx.drawImage(kind===1?goldMask:rubyMask,0,0);tctx.globalCompositeOperation='source-over';ctx.drawImage(temp,0,0);
+   }
+  }
+ }
+ if(typeof requestAnimationFrame==='function')requestAnimationFrame(materialFrame);
+
 })();
